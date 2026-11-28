@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.spec
+
+# 内部工作数据
+.workbuddy/
+*.bak
+*.bak_*
+
+# 临时文件
+_*.py
+_*.txt
+analyze_*.py
+analyze_out.txt
