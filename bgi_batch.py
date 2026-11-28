@@ -36,6 +36,168 @@ PROJECT_TEMPLATE = {
 # 归一化时要去掉的括号/符号（材料名常带 「」【】 等）
 STRIP_CHARS = "「」『』【】[]()（）  \t\r\n·-_—+"
 
+# 怪物掉落材料 -> AutoPathing 路线目录（由 AutoHoeingOneDragon/monsterInfo.json 归纳）
+# 输入掉落物名时，若直接匹配不到路线，会用这里的怪物目录去匹配。
+DROP_MATERIAL_MAP = {
+    '不祥的面具': ['丘丘人射手', '丘丘萨满', '奇怪的丘丘人'],
+    '休眠菌核': ['蕈兽'],
+    '何人所珍藏之花': ['丘丘游侠'],
+    '偏光棱镜': ['冬国仕女'],
+    '元素花蜜': ['骗骗花'],
+    '冷裂壳块': ['炉壳山鼬'],
+    '初生的浊水幻灵': ['浊水幻灵'],
+    '加固机轴': ['巡陆艇'],
+    '卫从的木哨': ['部族龙形武士'],
+    '卷心菜': ['奇怪的丘丘人'],
+    '历战的箭簇': ['丘丘人射手'],
+    '史莱姆凝液': ['史莱姆'],
+    '史莱姆原浆': ['史莱姆'],
+    '史莱姆清': ['史莱姆'],
+    '名刀镡': ['野伏众'],
+    '啮合齿轮': ['发条机关'],
+    '地脉的新芽': ['深渊法师'],
+    '地脉的旧枝': ['深渊法师'],
+    '地脉的枯叶': ['深渊法师'],
+    '士官的徽记': ['债务处理人', '愚人众先遣队', '萤术士'],
+    '外世突触': ['隙境原体'],
+    '夤夜刻像': ['黑蛇众'],
+    '失光块骨': ['蕴光异兽'],
+    '失活菌核': ['蕈兽'],
+    '失色的焰剑': ['辖域守护者'],
+    '奇械机芯齿轮': ['发条机关'],
+    '孢囊晶尘': ['蕈兽'],
+    '宝饰的焰剑': ['辖域守护者'],
+    '密固的横脊': ['圣骸兽'],
+    '寻宝鸦印': ['盗宝团'],
+    '导能绘卷': ['丘丘萨满'],
+    '封魔绘卷': ['丘丘萨满'],
+    '尉官的徽记': ['债务处理人', '愚人众先遣队', '萤术士'],
+    '嵌合种': ['纳塔龙众和部族龙形武士'],
+    '并生嵌合胞': ['纳塔龙众和部族龙形武士'],
+    '幻造晶鳞石': ['兽怪暴徒'],
+    '幻造萤屑': ['兽怪暴徒'],
+    '幻造裂晶': ['兽怪暴徒'],
+    '幽邃刻像': ['黑蛇众'],
+    '幽雾兜盔': ['荒野狂猎'],
+    '幽雾化形': ['荒野狂猎'],
+    '幽雾片甲': ['荒野狂猎'],
+    '异海之块': ['原海异种'],
+    '异海凝珠': ['原海异种'],
+    '异界生命核': ['隙境原体'],
+    '异色结晶石': ['原海异种'],
+    '影打刀镡': ['野伏众'],
+    '役人的制式怀表': ['愚人众风役人'],
+    '役人的时时刻刻': ['愚人众风役人'],
+    '微光花蜜': ['骗骗花'],
+    '惑光的阔叶': ['深邃拟覆叶'],
+    '意志巡游的符像': ['大灵显化身'],
+    '意志明晰的寄偶': ['大灵显化身'],
+    '意志破碎的残片': ['大灵显化身'],
+    '战士的铁哨': ['部族龙形武士'],
+    '折光的胚芽': ['深邃拟覆叶'],
+    '攫金鸦印': ['盗宝团'],
+    '新兵的徽记': ['债务处理人', '愚人众先遣队', '萤术士'],
+    '无秽的月铁': ['先驱秘源统辖阵列'],
+    '明燃的棱状壳': ['炉壳山鼬'],
+    '晦暗刻像': ['黑蛇众'],
+    '月色鳍翅': ['玄文兽'],
+    '未熄的剑柄': ['魔像禁卫'],
+    '机关正齿轮': ['发条机关'],
+    '来自何处的待放之': ['丘丘游侠'],
+    '横行霸者的利齿': ['纳塔龙众'],
+    '残失的焰剑': ['辖域守护者'],
+    '残损的月铁': ['先驱秘源统辖阵列'],
+    '残毀的橫脊': ['圣骸兽'],
+    '残毁的剑柄': ['魔像禁卫'],
+    '毁损机轴': ['巡陆艇'],
+    '水晶棱镜': ['冬国仕女'],
+    '污秽的面具': ['丘丘人射手', '丘丘萨满', '奇怪的丘丘人'],
+    '沉积增生物': ['兽怪暴徒'],
+    '沉积残片': ['兽怪暴徒'],
+    '沉积结块': ['兽怪暴徒'],
+    '沉重号角': ['丘丘王'],
+    '浊水的一掬': ['浊水幻灵'],
+    '浊水的一滴': ['浊水幻灵'],
+    '浑浊棱晶': ['元能构装体'],
+    '浮游干核': ['飘浮灵'],
+    '浮游幽核': ['飘浮灵'],
+    '浮游晶化核': ['飘浮灵'],
+    '深黯的怪核': ['深黯钓客'],
+    '深黯的裂眼': ['深黯钓客'],
+    '深黯的钩喙': ['深黯钓客'],
+    '混沌回路': ['遗迹守卫'],
+    '混沌容器': ['遗迹龙兽'],
+    '混沌机关': ['遗迹机兵'],
+    '混沌枢纽': ['遗迹机兵'],
+    '混沌模块': ['遗迹龙兽'],
+    '混沌炉心': ['遗迹守卫'],
+    '混沌真眼': ['遗迹机兵'],
+    '混沌装置': ['遗迹守卫'],
+    '混沌锚栓': ['遗迹龙兽'],
+    '渊光鳍翅': ['玄文兽'],
+    '源生嵌合体': ['纳塔龙众和部族龙形武士'],
+    '漫游者的盛放之花': ['丘丘游侠'],
+    '灵生分蘖节': ['荒野树妖'],
+    '灵生盘枝心': ['荒野树妖'],
+    '灵生空根': ['荒野树妖'],
+    '牢固的箭簇': ['丘丘人射手'],
+    '石化的骨片': ['龙蜥'],
+    '破损的面具': ['丘丘人射手', '丘丘萨满', '奇怪的丘丘人'],
+    '破旧的刀镡': ['野伏众'],
+    '破缺棱晶': ['元能构装体'],
+    '磨损的执凭': ['愚人众特辖队'],
+    '禁咒绘卷': ['丘丘萨满'],
+    '秘源机鞘': ['秘源机兵'],
+    '秘源真芯': ['秘源机兵'],
+    '秘源轴': ['秘源机兵'],
+    '稀光遗骼': ['蕴光异兽'],
+    '稚嫩的尖齿': ['纳塔龙众'],
+    '空竭的月铁': ['先驱秘源统辖阵列'],
+    '精制机轴': ['巡陆艇'],
+    '精致的执凭': ['愚人众特辖队'],
+    '繁光躯外骸': ['蕴光异兽'],
+    '织金红绸': ['镀金旅团'],
+    '结实的骨片': ['龙蜥'],
+    '羽状鳍翅': ['玄文兽'],
+    '老旧的役人怀表': ['愚人众风役人'],
+    '老练的坚齿': ['纳塔龙众'],
+    '聚燃的命种': ['熔岩游像'],
+    '聚燃的游像眼': ['熔岩游像'],
+    '聚燃的石块': ['熔岩游像'],
+    '脆弱的骨片': ['龙蜥'],
+    '茁壮菌核': ['蕈兽'],
+    '荧光孢粉': ['蕈兽'],
+    '蕈兽孢子': ['蕈兽'],
+    '蕴热的背壳': ['炉壳山鼬'],
+    '藏银鸦印': ['盗宝团'],
+    '裂断的剑柄': ['魔像禁卫'],
+    '褪色红绸': ['镀金旅团'],
+    '辉光棱晶': ['元能构装体'],
+    '迷光的蜷叶之心': ['深邃拟覆叶'],
+    '锐利的箭簇': ['丘丘人射手'],
+    '锲纹的横脊': ['圣骸兽'],
+    '镶边红绸': ['镀金旅团'],
+    '隐兽利爪': ['兽境之狼'],
+    '隐兽指爪': ['兽境之狼'],
+    '隐兽鬼爪': ['兽境之狼'],
+    '隙间之核': ['隙境原体'],
+    '雪结无明心': ['无智的凝冰体'],
+    '雪结片心': ['无智的凝冰体'],
+    '雪结镜心': ['无智的凝冰体'],
+    '雾虚灯芯': ['萤术士'],
+    '雾虚花粉': ['萤术士'],
+    '雾虚草囊': ['萤术士'],
+    '霜夜的柔辉': ['霜夜灵嗣'],
+    '霜夜的残照': ['霜夜灵嗣'],
+    '霜夜的煌荣': ['霜夜灵嗣'],
+    '霜镌的执凭': ['愚人众特辖队'],
+    '骗骗花蜜': ['骗骗花'],
+    '黑晶号角': ['丘丘王'],
+    '黑铜号角': ['丘丘王'],
+    '黯淡棱镜': ['冬国仕女'],
+    '龙冠武士的金哨': ['部族龙形武士'],
+}
+
 # ---------------------------------------------------------------------------
 # 核心逻辑（与界面分离，便于测试）
 # ---------------------------------------------------------------------------
@@ -118,27 +280,60 @@ def scan_routes(base):
 
 def match_routes(routes, names, scope="全部"):
     """
-    按材料名匹配路线。
-    规则：归一化后的材料名是任一路径段（含文件名）的子串即命中。
-    返回 [(材料名, [route, ...]), ...]，按输入顺序。
+    双阶段匹配：
+      1) 直接匹配：材料名/地区名作为路径段子串（兼容采集材料等原有用法）
+      2) 掉落物转换：若直接匹配无果，查 DROP_MATERIAL_MAP 得到怪物目录，
+         用怪物目录名匹配路线（解决"史莱姆凝液"找不到"史莱姆"路线的问题）
+    返回 [(名称, hits, 来源说明), ...]，按输入顺序。
     """
-    result = []
-    for name in names:
-        key = norm(name)
-        hits = []
+    def direct_hits(key):
+        out = []
         for r in routes:
             if scope != "全部" and r["category"] != scope:
                 continue
             if any(key in seg for seg in r["segs"]):
-                hits.append(r)
-        result.append((name, hits))
+                out.append(r)
+        return out
+
+    def convert_hits(name):
+        targets = DROP_MATERIAL_MAP.get(name, [])
+        if not targets:
+            # 尝试用归一化后的 key 再查一次
+            for k, v in DROP_MATERIAL_MAP.items():
+                if norm(k) == norm(name):
+                    targets = v
+                    break
+        out, seen = [], set()
+        for t in targets:
+            tk = norm(t)
+            for r in routes:
+                if scope != "全部" and r["category"] != scope:
+                    continue
+                if any(tk in seg for seg in r["segs"]):
+                    k = (r["folderName"], r["name"])
+                    if k not in seen:
+                        seen.add(k)
+                        out.append(r)
+        return out, targets
+
+    result = []
+    for name in names:
+        hits = direct_hits(norm(name))
+        source = "直接匹配"
+        if not hits:
+            conv, targets = convert_hits(name)
+            if conv:
+                hits = conv
+                source = "掉落物→怪物：" + "、".join(targets[:3])
+        result.append((name, hits, source))
     return result
 
 
 def dedupe_routes(hits_list):
     """合并多个材料名的命中，按 (folderName, name) 去重，保留首次顺序。"""
     seen, out = set(), []
-    for _name, hits in hits_list:
+    for item in hits_list:
+        hits = item[1]
         for r in hits:
             k = (r["folderName"], r["name"])
             if k in seen:
@@ -269,8 +464,8 @@ class App(tk.Tk):
         left.pack(side="left", fill="both", expand=True, padx=(0, 6))
         self.txt_names = tk.Text(left, height=12, wrap="word", font=("Microsoft YaHei UI", 10))
         self.txt_names.pack(fill="both", expand=True)
-        self.txt_names.insert("1.0", "清心\n琉璃袋\n钩钩果\n慕风蘑菇\n绝云椒椒\n夜泊石\n星银矿石")
-        tip = ttk.Label(left, text="示例：清心 / 钩钩果 / 星银矿石 / 「冷鲜肉」 等；支持中英文逗号、分号、换行分隔",
+        self.txt_names.insert("1.0", "清心\n琉璃袋\n史莱姆凝液\n破损的面具\n混沌装置\n刀镡\n星银矿石")
+        tip = ttk.Label(left, text="采集物(清心)与怪物掉落物(史莱姆凝液/刀镡/面具)均可；掉落物自动转怪物路线。逗号/分号/换行分隔",
                         foreground="#888", wraplength=380, justify="left")
         tip.pack(anchor="w", pady=(6, 0))
 
@@ -284,12 +479,14 @@ class App(tk.Tk):
         right = ttk.LabelFrame(mid, text=" 3. 匹配结果预览 ", padding=8)
         right.pack(side="right", fill="both", expand=True, padx=(6, 0))
 
-        cols = ("material", "count")
+        cols = ("material", "count", "source")
         self.tree = ttk.Treeview(right, columns=cols, show="headings", height=14)
         self.tree.heading("material", text="材料名称")
-        self.tree.heading("count", text="命中路线数")
-        self.tree.column("material", width=260, anchor="w")
-        self.tree.column("count", width=100, anchor="center")
+        self.tree.heading("count", text="命中")
+        self.tree.heading("source", text="匹配来源")
+        self.tree.column("material", width=150, anchor="w")
+        self.tree.column("count", width=50, anchor="center")
+        self.tree.column("source", width=180, anchor="w")
         self.tree.pack(fill="both", expand=True)
         sb = ttk.Scrollbar(right, orient="vertical", command=self.tree.yview)
         sb.pack(side="right", fill="y")
@@ -359,13 +556,16 @@ class App(tk.Tk):
         for i in self.tree.get_children():
             self.tree.delete(i)
         total = 0
-        for name, hits in self.selected:
-            self.tree.insert("", "end", values=(name, len(hits)))
+        for name, hits, source in self.selected:
+            self.tree.insert("", "end", values=(name, len(hits), source))
             total += len(hits)
         self.lbl_detail.configure(text="共 %d 个材料名，命中 %d 条路线（去重后见日志）" % (len(names), total))
         merged = dedupe_routes(self.selected)
         self._log("扫描完成：%d 个材料名，命中 %d 条，去重后 %d 条。" % (len(names), total, len(merged)))
-        zero = [n for n, h in self.selected if not h]
+        conv = [(n, s) for n, h, s in self.selected if h and s.startswith("掉落物")]
+        if conv:
+            self._log("掉落物已转怪物匹配：" + "；".join("%s→%s" % (n, s.replace("掉落物→怪物：", "")) for n, s in conv))
+        zero = [n for n, h, s in self.selected if not h]
         if zero:
             self._log("未命中：%s" % "、".join(zero))
 
@@ -376,14 +576,14 @@ class App(tk.Tk):
         idx = self.tree.index(sel[0])
         if idx >= len(self.selected):
             return
-        name, hits = self.selected[idx]
+        name, hits, source = self.selected[idx]
         if not hits:
             self.lbl_detail.configure(text="「%s」未匹配到路线" % name)
             return
-        preview = "；".join(h["rel"] for h in hits[:5])
-        if len(hits) > 5:
+        preview = "；".join(h["rel"] for h in hits[:4])
+        if len(hits) > 4:
             preview += "；… 等共 %d 条" % len(hits)
-        self.lbl_detail.configure(text="「%s」示例：%s" % (name, preview))
+        self.lbl_detail.configure(text="「%s」(%s)：%s" % (name, source, preview))
 
     def _generate(self):
         base = self.base.get()
